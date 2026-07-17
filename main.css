@@ -1,15 +1,117 @@
-@font-face {font-family: Google sans; src: url('fonts/GoogleSans-Regular.ttf');}
-@font-face { font-family: Google sans; font-weight: bold; src: url('fonts/GoogleSans-Bold.ttf');}
-/* @font-face { font-family: Google sans; font-weight: italic; src: url('fonts/GoogleSans-Italic.ttf');} */
+@font-face {
+    font-family: 'Google Sans';
+    font-weight: 400;
+    font-display: swap;
+    src: url('fonts/GoogleSans-Regular.ttf');
+}
 
+@font-face {
+    font-family: 'Google Sans';
+    font-weight: 500;
+    font-display: swap;
+    src: url('fonts/GoogleSans-Medium.ttf');
+}
 
-body{
-    font-family:'Google sans';
+@font-face {
+    font-family: 'Google Sans';
+    font-weight: 700;
+    font-display: swap;
+    src: url('fonts/GoogleSans-Bold.ttf');
+}
+
+html {
+    scroll-behavior: smooth;
+    /* The off-canvas side nav sits past the right edge; keep it from widening the page */
+    overflow-x: hidden;
+    overflow-x: clip;
+}
+
+body {
+    animation: appear 1.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Hero role text — animated gradient sweep + scramble "duds" */
+.scramble-text {
+    background: linear-gradient(90deg, #f97316, #fdba74, #f97316);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: shimmer 4s linear infinite;
+}
+
+.scramble-text .dud {
+    color: #71717a;
+    -webkit-text-fill-color: #71717a;
+}
+
+@keyframes shimmer {
+    to {
+        background-position: 200% center;
+    }
+}
+
+/* Futuristic animated background.
+   Two fixed, full-viewport layers behind all content:
+   .bg-fx  — slowly drifting radial "nebula" glows (depth)
+   .bg-canvas — a particle / neural-network mesh drawn in script.js
+   Both are subtle and sit behind the page (negative z-index over the body bg). */
+.bg-fx {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background:
+        radial-gradient(38% 38% at 18% 22%, rgba(249, 115, 22, 0.10), transparent 70%),
+        radial-gradient(42% 42% at 82% 28%, rgba(56, 189, 248, 0.055), transparent 70%),
+        radial-gradient(48% 48% at 62% 88%, rgba(249, 115, 22, 0.08), transparent 70%);
+    animation: bg-drift 26s ease-in-out infinite alternate;
+}
+
+.bg-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
     height: 100%;
-    margin: 0;
-    background-repeat: no-repeat;
-    /* background-image: linear-gradient(#1F1F2B, rgb(22, 13, 20)); */
-    /* background: -webkit-gradient(linear, left top, left bottom, from(#1F1F2B), to(#0f0b0f)) fixed; */
-    /* background: #1F1F2B ; */
-    animation: appear 2s cubic-bezier(0.165, 0.84, 0.44, 1);
+    pointer-events: none;
+    opacity: 0.55;
+}
+
+@keyframes bg-drift {
+    from {
+        transform: translate3d(-2%, -1%, 0) scale(1.05);
+    }
+    to {
+        transform: translate3d(2%, 2%, 0) scale(1.18);
+    }
+}
+
+::selection {
+    background: #f97316;
+    color: #18181b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    body,
+    .scramble-text,
+    .bg-fx {
+        animation: none;
+    }
 }

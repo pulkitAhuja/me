@@ -4,264 +4,327 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <meta name="theme-color" content="#18181b" />
+    <meta name="theme-color" content="#18181b">
+    <meta name="description"
+        content="Pulkit Ahuja — software engineer, designer, and amateur artist based in Gurugram, India. 7+ years building full-stack products and agentic AI systems with React, TypeScript, Java, AWS, and modern LLM tooling.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Pulkit Ahuja">
+    <meta property="og:description"
+        content="Software engineer, designer, and amateur artist building full-stack products and agentic AI systems, based in Gurugram, India.">
+    <meta property="og:image" content="images/main.png">
     <title>Pulkit Ahuja</title>
     <link rel="shortcut icon" href="images/logo.png" type="image/png">
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Google Sans"', 'system-ui', 'sans-serif'],
+                    },
+                },
+            },
+        };
+    </script>
     <link rel="stylesheet" href="main.css">
-
 </head>
 
-<body class="bg-gradient-to-r from-zinc-900 to-zinc-900 text-white">
-    <!-- Container -->
-    <div class="flex flex-col px-4 sm:px-6 lg:px-8">
-        <!-- Navigation -->
-        <header class="flex justify-between p-4 items-end">
-            <!-- Logo or Title -->
-            <h1 class="text-2xl font-bold max-md:text-xl font-bold flex-grow">Pulkit Ahuja <span
-                    class="inline text-orange-500 text-5xl">.</span></h1>
+<body class="bg-zinc-900 text-white antialiased">
+    <!-- Futuristic animated background — fixed behind all content, kept subtle -->
+    <div class="bg-fx" aria-hidden="true"></div>
+    <canvas id="bg-canvas" class="bg-canvas" aria-hidden="true"></canvas>
+
+    <!-- Navigation -->
+    <header class="sticky top-0 z-40 border-b border-zinc-800/80 bg-zinc-900/80 backdrop-blur">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+            <a href="#about-me" class="text-xl font-bold sm:text-2xl">
+                Pulkit Ahuja<span class="text-orange-500">.</span>
+            </a>
 
             <!-- Full Nav for Larger Screens -->
-            <nav class="hidden lg:flex justify-end">
-                <a href="#about-me" class="px-4 hover:text-gray-300">About</a>
-                <a href="#experience" class="px-4 hover:text-gray-300">Experience</a>
-                <a id="contactCaller" href="#contact" class="px-4 hover:text-gray-300">Contact</a>
+            <nav class="hidden lg:flex">
+                <a href="#about-me" class="px-4 text-zinc-400 transition-colors hover:text-white">About</a>
+                <a href="#experience" class="px-4 text-zinc-400 transition-colors hover:text-white">Experience</a>
+                <a href="#contact" class="px-4 text-zinc-400 transition-colors hover:text-white">Contact</a>
             </nav>
 
             <!-- Hamburger Menu Button (Visible only on small screens) -->
-            <button id="openNav" class="block pb-2 lg:hidden text-gray-300 hover:text-white focus:outline-none">
-                <!-- Hamburger Icon -->
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+            <button id="openNav" aria-label="Open navigation"
+                class="block text-zinc-400 transition-colors hover:text-white focus:outline-none lg:hidden">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
-                    </path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
             </button>
+        </div>
+    </header>
 
-            <!-- Sliding Navigation (Hidden by Default) -->
-            <nav id="sideNav"
-                class="fixed top-0 right-0 h-full w-64 bg-gray-800 text-white transform translate-x-full transition-transform duration-300 ease-in-out lg:hidden z-50">
-                <!-- Close Button -->
-                <div class="flex justify-end p-4">
-                    <button id="closeNav" class="text-gray-400 hover:text-white focus:outline-none">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M6 18L18 6M6 6l12 12">
-                            </path>
-                        </svg>
-                    </button>
-                </div>
+    <!-- Sliding Navigation (Hidden by Default) -->
+    <!-- Kept outside <header>: its backdrop-blur would turn this fixed panel's containing block into the header -->
+    <nav id="sideNav"
+        class="fixed right-0 top-0 z-50 h-full w-64 translate-x-full transform border-l border-zinc-800 bg-zinc-900 transition-transform duration-300 ease-in-out lg:hidden">
+        <div class="flex justify-end p-4">
+            <button id="closeNav" aria-label="Close navigation"
+                class="text-zinc-400 transition-colors hover:text-white focus:outline-none">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+        <ul class="space-y-4 px-8">
+            <li><a href="#about-me" class="block text-zinc-300 transition-colors hover:text-white">About</a></li>
+            <li><a href="#experience" class="block text-zinc-300 transition-colors hover:text-white">Experience</a></li>
+            <li><a href="#contact" class="block text-zinc-300 transition-colors hover:text-white">Contact</a></li>
+        </ul>
+    </nav>
 
-                <!-- Navigation Links -->
-                <ul class="space-y-4 px-8">
-                    <li><a href="#about-me" id="aboutMeCaller" class="block hover:text-gray-300">About</a></li>
-                    <li><a href="#experience" id="experienceCaller" class="block hover:text-gray-300">Experience</a></li>
-                    <li><a href="#contact" id="contactCaller" class="block hover:text-gray-300">Contact</a></li>
-                </ul>
-            </nav>
-        </header>
-
+    <main>
         <!-- Hero Section -->
-        <section id="about-me" class="mt-16 text-center">
+        <section id="about-me" class="scroll-mt-24 px-4 pt-16 text-center sm:px-6 lg:px-8">
             <!-- Profile Image -->
-            <div class="flex justify-center mb-6">
-                <img src="images/main.png" alt="Profile" class="w-48 h-48 rounded-full object-cover" />
+            <div class="flex justify-center">
+                <img src="images/main.png" alt="Portrait of Pulkit Ahuja"
+                    class="h-48 w-48 rounded-full object-cover ring-2 ring-orange-500/40 ring-offset-4 ring-offset-zinc-900 shadow-[0_0_60px_-15px_rgba(249,115,22,0.45)]" />
             </div>
 
             <!-- Main Headline -->
-            <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">
-                Software engineer, designer, and <br />
+            <h1 class="mt-8 text-4xl font-bold tracking-tight sm:text-5xl">
+                Software engineer, designer, and<br class="max-sm:hidden" />
                 an amateur artist.
             </h1>
 
+            <!-- Animated role text — matrix-style scramble/decode -->
+            <p class="mt-5 flex h-9 items-center justify-center text-xl font-semibold sm:h-10 sm:text-2xl"
+                aria-hidden="true">
+                <span id="scramble" class="scramble-text">AI Engineer.</span>
+            </p>
+
             <!-- Description -->
-            <p class="mt-4 text-gray-400 leading-relaxed text-lg max-w-3xl mx-auto max-sm:px-8 max-sm:text-justify">
-                I’m Pulkit Ahuja, a software engineer based in Gurugram, India, with 5+ years of experience in
-                full-stack development using React, TypeScript, Java, and AWS.
-                I’m passionate about crafting modern UI solutions and innovative applications, earning recognition
-                through hackathon wins and performance awards.
+            <p class="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-zinc-400 max-sm:px-4">
+                I&rsquo;m Pulkit Ahuja, a software engineer based in Gurugram, India, with 7+ years of experience
+                across full-stack development and, more recently, agentic AI systems &mdash; using React, TypeScript,
+                Java, AWS, and modern LLM tooling.
+                I&rsquo;m passionate about crafting modern UI solutions and shipping intelligent applications, earning
+                recognition through hackathon wins and performance awards.
                 Outside of work, I enjoy swimming, yoga, and art.
             </p>
 
             <!-- Social Icons -->
-            <div id="contact" class="mt-12 pt-8 flex justify-center space-x-6">
-                <a href="mailto:pulkit3023@gmail.com" target="_blank" class="text-gray-400 hover:text-white">
-                    <img src="https://cdn.simpleicons.org/gmail/f97316" alt="Instagram" class="w-6 h-6" />
+            <div id="contact" class="mt-12 flex scroll-mt-24 justify-center gap-6 pt-4">
+                <a href="mailto:pulkit3023@gmail.com" aria-label="Email"
+                    class="text-orange-500 transition-colors hover:text-white">
+                    <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" />
+                    </svg>
                 </a>
-                <a href="https://www.linkedin.com/in/pulkit3023" target="_blank" class="text-gray-400 text-amber-400 hover:text-white">
-                    <img src="images/icons8-linkedin.svg" alt="LinkedIn" class="w-6 h-6 bg-orange-500 rounded-md" />
+                <a href="https://www.linkedin.com/in/pulkit3023" target="_blank" rel="noopener" aria-label="LinkedIn"
+                    class="text-orange-500 transition-colors hover:text-white">
+                    <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 50 50" aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M41,4H9C6.24,4,4,6.24,4,9v32c0,2.76,2.24,5,5,5h32c2.76,0,5-2.24,5-5V9C46,6.24,43.76,4,41,4z M17,20v19h-6V20H17z M11,14.47c0-1.4,1.2-2.47,3-2.47s2.93,1.07,3,2.47c0,1.4-1.12,2.53-3,2.53C12.2,17,11,15.87,11,14.47z M39,39h-6c0,0,0-9.26,0-10 c0-2-1-4-3.5-4.04h-0.08C27,24.96,26,27.02,26,29c0,0.91,0,10,0,10h-6V20h6v2.56c0,0,1.93-2.56,5.81-2.56 c3.97,0,7.19,2.73,7.19,8.26V39z" />
+                    </svg>
                 </a>
-                <a href="https://github.com/pulkitAhuja" target="_blank" class="text-gray-400 hover:text-white">
-                    <img src="https://cdn.simpleicons.org/github/f97316" target="_blank" alt="GitHub" class="w-6 h-6" />
+                <a href="https://github.com/pulkitAhuja" target="_blank" rel="noopener" aria-label="GitHub"
+                    class="text-orange-500 transition-colors hover:text-white">
+                    <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                    </svg>
                 </a>
-                <a href="https://dribbble.com/pulkit3023" target="_blank" class="text-gray-400 hover:text-white">
-                    <img src="https://cdn.simpleicons.org/dribbble/f97316" alt="Dribble" class="w-6 h-6" />
+                <a href="https://dribbble.com/pulkit3023" target="_blank" rel="noopener" aria-label="Dribbble"
+                    class="text-orange-500 transition-colors hover:text-white">
+                    <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M12 24C5.385 24 0 18.615 0 12S5.385 0 12 0s12 5.385 12 12-5.385 12-12 12zm10.12-10.358c-.35-.11-3.17-.953-6.384-.438 1.34 3.684 1.887 6.684 1.992 7.308 2.3-1.555 3.936-4.02 4.395-6.87zm-6.115 7.808c-.153-.9-.75-4.032-2.19-7.77l-.066.02c-5.79 2.015-7.86 6.025-8.04 6.4 1.73 1.358 3.92 2.166 6.29 2.166 1.42 0 2.77-.29 4-.814zm-11.62-2.58c.232-.4 3.045-5.055 8.332-6.765.135-.045.27-.084.405-.12-.26-.585-.54-1.167-.832-1.74C7.17 11.775 2.206 11.71 1.756 11.7l-.004.312c0 2.633.998 5.037 2.634 6.855zm-2.42-8.955c.46.008 4.683.026 9.477-1.248-1.698-3.018-3.53-5.558-3.8-5.928-2.868 1.35-5.01 3.99-5.676 7.17zM9.6 2.052c.282.38 2.145 2.914 3.822 6 3.645-1.365 5.19-3.44 5.373-3.702-1.81-1.61-4.19-2.586-6.795-2.586-.825 0-1.63.1-2.4.285zm10.335 3.483c-.218.29-1.935 2.493-5.724 4.04.24.49.47.985.68 1.486.08.18.15.36.22.53 3.41-.43 6.8.26 7.14.33-.02-2.42-.88-4.64-2.31-6.38z" />
+                    </svg>
                 </a>
-                <a href="https://www.instagram.com/pulkit__ahuja" target="_blank" class="text-gray-400 hover:text-white">
-                    <img src="https://cdn.simpleicons.org/instagram/f97316" alt="Instagram" class="w-6 h-6" />
+                <a href="https://www.instagram.com/pulkit__ahuja" target="_blank" rel="noopener" aria-label="Instagram"
+                    class="text-orange-500 transition-colors hover:text-white">
+                    <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06zm0 5.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.757-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z" />
+                    </svg>
                 </a>
-
             </div>
         </section>
-    </div>
-    <hr class="bg-white mt-24 mx-24" />
-    <div class="mt-24 px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col lg:flex-row gap-6 max-w-7xl mx-auto">
-            <!-- Left Column: Articles -->
-            <div class="lg:w-2/3">
-                <div class="px-6 text-2xl font-bold mb-4">Highlights</div>
-                <article class="hover:bg-zinc-700 px-6 py-4 rounded-xl">
-                    <p class="text-sm text-gray-500">| Cvent Inc.</p>
-                    <h2 class="mt-2 text-lg font-semibold text-white hover:text-gray-300">
-                        Revamping monolithic application to Next.JS - GQL - Dropwizard Based Framework
-                    </h2>
-                    <p class="mt-2 text-gray-400 text-justify">
-                        Worked on the redesign of the Cvent Supplier Network, transitioning from legacy systems to a
-                        modern tech stack using React, TypeScript, Next.js, and GraphQL for the frontend, alongside
-                        Java-based REST microservices for the backend, ensuring improved performance, accessibility, and
-                        user experience.
-                    </p>
-                </article>
-                <article class="hover:bg-zinc-700 px-6 py-4 rounded-xl">
-                    <p class="text-sm text-gray-500">| Cvent Inc.</p>
-                    <h2 class="mt-2 text-lg font-semibold text-white hover:text-gray-300">
-                        Generative AI Intergrated Solutions
-                    </h2>
-                    <p class="mt-2 text-gray-400 text-justify">
-                        Innovated features leveraging Generative AI and NLP to parse data files
-                        and extract personalized user data for automatically generating helpful insights and
-                        streamlining their
-                        workflows and improving efficiency.
-                    </p>
-                </article>
-                <article class="hover:bg-zinc-700 px-6 py-4 rounded-xl">
-                    <p class="text-sm text-gray-500">| Cvent Inc.</p>
-                    <h2 class="mt-2 text-lg font-semibold text-white hover:text-gray-300">
-                        Automation for the win!
-                    </h2>
-                    <p class="mt-2 text-gray-400 text-justify">
-                        Designed and optimized comprehensive UI and load automation suites using WebdriverIO, Karate,
-                        and Gatling frameworks, ensuring seamless releases with enhanced quality and performance
-                        monitoring.
-                    </p>
-                </article>
-                <article class="hover:bg-zinc-700 px-6 py-4 rounded-xl">
-                    <p class="text-sm text-gray-500">| Volted PC</p>
-                    <h2 class="mt-2 text-lg font-semibold text-white hover:text-gray-300">
-                        Branding, Themeing & Building Store Website
-                    </h2>
-                    <p class="mt-2 text-gray-400 text-justify">
-                        Developed branding, theming, and a fully functional store website for Volted PC, a custom
-                        PC-building company, enhancing their online presence and customer experience.
-                    </p>
-                </article>
 
-            </div>
+        <hr class="mx-auto mt-24 max-w-5xl border-zinc-800" />
 
-            <!-- Right Sidebar -->
-            <aside class="space-y-8 lg:w-1/3 ">
-
-                <!-- Work Section -->
-                <div id="experience" class="p-6 bg-zinc-800 drop-shadow-lg rounded-lg mb-24">
-                    <h3 class="text-lg font-semibold mb-4">Work</h3>
-
-                    <!-- Work Entry 1 -->
-                    <div class="flex items-center space-x-4">
-                        <img src="images/cvent-icon.png" alt="Cvent" class="w-8 h-8 rounded-full" />
-                        <div class="flex-1">
-                            <h4 class="text-sm font-medium text-white">Cvent Inc.</h4>
-                            <p class="text-gray-400 text-sm">Senior Software Engineer</p>
-                        </div>
-                        <p class="text-gray-500 text-xs">2023 — Present</p>
+        <div class="mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col gap-10 lg:flex-row">
+                <!-- Left Column: Highlights -->
+                <div class="lg:w-2/3">
+                    <h2 class="px-6 text-2xl font-bold">Highlights<span class="text-orange-500">.</span></h2>
+                    <div class="mt-4 space-y-4">
+                        <article
+                            class="rounded-2xl border border-zinc-800 bg-zinc-900/50 px-6 py-5 transition duration-300 hover:-translate-y-0.5 hover:border-orange-500/40 hover:bg-zinc-800/50">
+                            <p class="text-xs font-medium uppercase tracking-wider text-orange-500/80">Cvent Inc.</p>
+                            <h3 class="mt-2 text-lg font-semibold text-white">
+                                Revamping monolithic application to Next.js - GQL - Dropwizard based framework
+                            </h3>
+                            <p class="mt-2 leading-relaxed text-zinc-400">
+                                Worked on the redesign of the Cvent Supplier Network, transitioning from legacy systems
+                                to a modern tech stack using React, TypeScript, Next.js, and GraphQL for the frontend,
+                                alongside Java-based REST microservices for the backend, ensuring improved performance,
+                                accessibility, and user experience.
+                            </p>
+                        </article>
+                        <article
+                            class="rounded-2xl border border-zinc-800 bg-zinc-900/50 px-6 py-5 transition duration-300 hover:-translate-y-0.5 hover:border-orange-500/40 hover:bg-zinc-800/50">
+                            <p class="text-xs font-medium uppercase tracking-wider text-orange-500/80">Cvent Inc.</p>
+                            <h3 class="mt-2 text-lg font-semibold text-white">
+                                Generative AI integrated solutions
+                            </h3>
+                            <p class="mt-2 leading-relaxed text-zinc-400">
+                                Innovated features leveraging Generative AI and NLP to parse data files and extract
+                                personalized user data for automatically generating helpful insights, streamlining
+                                workflows and improving efficiency.
+                            </p>
+                        </article>
+                        <article
+                            class="rounded-2xl border border-zinc-800 bg-zinc-900/50 px-6 py-5 transition duration-300 hover:-translate-y-0.5 hover:border-orange-500/40 hover:bg-zinc-800/50">
+                            <p class="text-xs font-medium uppercase tracking-wider text-orange-500/80">Cvent Inc.</p>
+                            <h3 class="mt-2 text-lg font-semibold text-white">
+                                Agentic AI, end to end
+                            </h3>
+                            <p class="mt-2 leading-relaxed text-zinc-400">
+                                Designed and shipped production agentic AI &mdash; multi-agent orchestration, tool use,
+                                and RAG-grounded context &mdash; owning the full AI development lifecycle (AIDLC): prompt
+                                engineering, automated evals, guardrails, and LLMOps observability, so autonomous,
+                                tool-using features ship reliably and stay fast in production.
+                            </p>
+                        </article>
+                        <article
+                            class="rounded-2xl border border-zinc-800 bg-zinc-900/50 px-6 py-5 transition duration-300 hover:-translate-y-0.5 hover:border-orange-500/40 hover:bg-zinc-800/50">
+                            <p class="text-xs font-medium uppercase tracking-wider text-orange-500/80">Cvent Inc.</p>
+                            <h3 class="mt-2 text-lg font-semibold text-white">
+                                Automation for the win!
+                            </h3>
+                            <p class="mt-2 leading-relaxed text-zinc-400">
+                                Designed and optimized comprehensive UI and load automation suites using WebdriverIO,
+                                Karate, and Gatling frameworks, ensuring seamless releases with enhanced quality and
+                                performance monitoring.
+                            </p>
+                        </article>
+                        <article
+                            class="rounded-2xl border border-zinc-800 bg-zinc-900/50 px-6 py-5 transition duration-300 hover:-translate-y-0.5 hover:border-orange-500/40 hover:bg-zinc-800/50">
+                            <p class="text-xs font-medium uppercase tracking-wider text-orange-500/80">Volted PC</p>
+                            <h3 class="mt-2 text-lg font-semibold text-white">
+                                Branding, theming &amp; building store website
+                            </h3>
+                            <p class="mt-2 leading-relaxed text-zinc-400">
+                                Developed branding, theming, and a fully functional store website for Volted PC, a
+                                custom PC-building company, enhancing their online presence and customer experience.
+                            </p>
+                        </article>
                     </div>
-
-                    <!-- Work Entry 2 -->
-                    <div class="flex items-center space-x-4 mt-4">
-                        <img src="images/cvent-icon.png" alt="Cvent" class="w-8 h-8 rounded-full" />
-                        <div class="flex-1">
-                            <h4 class="text-sm font-medium text-white">Cvent Inc.</h4>
-                            <p class="text-gray-400 text-sm">Software Engineer - II</p>
-                        </div>
-                        <p class="text-gray-500 text-xs">2021 — 2023</p>
-                    </div>
-
-                    <!-- Work Entry 3 -->
-                    <div class="flex items-center space-x-4 mt-4">
-                        <img src="images/cvent-icon.png" alt="Cvent" class="w-8 h-8 rounded-full" />
-                        <div class="flex-1">
-                            <h4 class="text-sm font-medium text-white">Cvent Inc.</h4>
-                            <p class="text-gray-400 text-sm">Software Engineer - I</p>
-                        </div>
-                        <p class="text-gray-500 text-xs">2019 — 2021</p>
-                    </div>
-
-                    <!-- Work Entry 4 -->
-                    <div class="flex items-center space-x-4 mt-4">
-                        <img src="images/volted-icon.png" alt="Volted PC" class="w-8 h-8 rounded-full" />
-                        <div class="flex-1">
-                            <h4 class="text-sm font-medium text-white">Volted PC</h4>
-                            <p class="text-gray-400 text-sm">UI Engineer</p>
-                        </div>
-                        <p class="text-gray-500 text-xs">2018 — 2019</p>
-                    </div>
-
-                    <!-- Work Entry 5 -->
-                    <div class="flex items-center space-x-4 mt-4">
-                        <img src="images/kalamcentre-icon.png" alt="Kalam Centre" class="w-8 h-8 rounded-full" />
-                        <div class="flex-1">
-                            <h4 class="text-sm font-medium text-white">Kalam Centre</h4>
-                            <p class="text-gray-400 text-sm">Graphic Design Intern</p>
-                        </div>
-                        <p class="text-gray-500 text-xs">2017 — 2018</p>
-                    </div>
-
-                    <hr class="bg-zinc-600 my-4" />
-                    <h3 class="text-lg font-semibold mt-8 mb-6">Tech Stack</h3>
-                    <div class="flex flex-wrap gap-1 pb-3">
-                        <span class="px-3 py-1 rounded-full bg-zinc-700 text-white text-xs font-medium">React</span>
-                        <span
-                            class="px-3 py-1 rounded-full bg-zinc-700 text-white text-xs font-medium">TypeScript</span>
-                        <span
-                            class="px-3 py-1 rounded-full bg-zinc-700 text-white text-xs font-medium">JavaScript</span>
-                        <span class="px-3 py-1 rounded-full bg-zinc-700 text-white text-xs font-medium">CSS/SCSS</span>
-                        <span class="px-3 py-1 rounded-full bg-zinc-700 text-white text-xs font-medium">GraphQL</span>
-                    </div>
-                    <div class="flex flex-wrap gap-1 pb-3">
-                        <span class="px-3 py-1 rounded-full bg-zinc-700 text-white text-xs font-medium">Java</span>
-                        <span
-                            class="px-3 py-1 rounded-full bg-zinc-700 text-white text-xs font-medium">Dropwizard</span>
-                        <span class="px-3 py-1 rounded-full bg-zinc-700 text-white text-xs font-medium">SQL/PGSQL</span>
-                        <span class="px-3 py-1 rounded-full bg-zinc-700 text-white text-xs font-medium">Couchbase</span>
-                        <span class="px-3 py-1 rounded-full bg-zinc-700 text-white text-xs font-medium">AWS &
-                            Jenkins</span>
-                    </div>
-                    <div class="flex flex-wrap gap-1">
-                        <span class="px-3 py-1 rounded-full bg-zinc-700 text-white text-xs font-medium">Figma</span>
-                        <span class="px-3 py-1 rounded-full bg-zinc-700 text-white text-xs font-medium">Photoshop</span>
-                        <span
-                            class="px-3 py-1 rounded-full bg-zinc-700 text-white text-xs font-medium">Illustrator</span>
-                    </div>
-
-
-                    <!-- Download CV Button -->
-                    <button onclick="window.open('public/PULKIT_AHUJA.pdf', '_blank').focus()"
-                        class="w-full mt-8 py-2 text-sm font-medium bg-zinc-900 hover:bg-zinc-600 text-white rounded-md focus:outline-none">
-                        Download CV
-                        <svg class="inline h-5 px-1 pb-1" xmlns="http://www.w3.org/2000/svg" fill="none"
-                            viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
-                        </svg>
-
-                    </button>
                 </div>
-            </aside>
-        </div>
-    </div>
-</body>
 
-<script src="script.js"></script>
+                <!-- Right Sidebar -->
+                <aside class="lg:w-1/3">
+                    <div id="experience" class="scroll-mt-24 rounded-2xl bg-zinc-800/50 p-6 ring-1 ring-zinc-700/50">
+                        <h2 class="text-lg font-semibold">Work<span class="text-orange-500">.</span></h2>
+
+                        <div class="mt-4 space-y-4">
+                            <div class="flex items-center gap-4">
+                                <img src="images/cvent-icon.png" alt="Cvent" class="h-8 w-8 rounded-full" />
+                                <div class="flex-1">
+                                    <h3 class="text-sm font-medium text-white">Cvent Inc.</h3>
+                                    <p class="text-sm text-zinc-400">Senior Software Engineer</p>
+                                </div>
+                                <p class="whitespace-nowrap text-xs text-zinc-500">2023 — Present</p>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <img src="images/cvent-icon.png" alt="Cvent" class="h-8 w-8 rounded-full" />
+                                <div class="flex-1">
+                                    <h3 class="text-sm font-medium text-white">Cvent Inc.</h3>
+                                    <p class="text-sm text-zinc-400">Software Engineer - II</p>
+                                </div>
+                                <p class="whitespace-nowrap text-xs text-zinc-500">2021 — 2023</p>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <img src="images/cvent-icon.png" alt="Cvent" class="h-8 w-8 rounded-full" />
+                                <div class="flex-1">
+                                    <h3 class="text-sm font-medium text-white">Cvent Inc.</h3>
+                                    <p class="text-sm text-zinc-400">Software Engineer - I</p>
+                                </div>
+                                <p class="whitespace-nowrap text-xs text-zinc-500">2019 — 2021</p>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <img src="images/volted-icon.png" alt="Volted PC" class="h-8 w-8 rounded-full" />
+                                <div class="flex-1">
+                                    <h3 class="text-sm font-medium text-white">Volted PC</h3>
+                                    <p class="text-sm text-zinc-400">UI Engineer</p>
+                                </div>
+                                <p class="whitespace-nowrap text-xs text-zinc-500">2018 — 2019</p>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <img src="images/kalamcentre-icon.png" alt="Kalam Centre" class="h-8 w-8 rounded-full" />
+                                <div class="flex-1">
+                                    <h3 class="text-sm font-medium text-white">Kalam Centre</h3>
+                                    <p class="text-sm text-zinc-400">Graphic Design Intern</p>
+                                </div>
+                                <p class="whitespace-nowrap text-xs text-zinc-500">2017 — 2018</p>
+                            </div>
+                        </div>
+
+                        <hr class="my-6 border-zinc-700/60" />
+
+                        <h2 class="text-lg font-semibold">Tech Stack<span class="text-orange-500">.</span></h2>
+
+                        <p class="mt-4 text-xs font-medium uppercase tracking-wider text-zinc-500">Frontend</p>
+                        <div class="mt-2 flex flex-wrap gap-1.5">
+                            <span class="rounded-full bg-zinc-700 px-3 py-1 text-xs font-medium text-zinc-100">React</span>
+                            <span class="rounded-full bg-zinc-700 px-3 py-1 text-xs font-medium text-zinc-100">TypeScript</span>
+                            <span class="rounded-full bg-zinc-700 px-3 py-1 text-xs font-medium text-zinc-100">JavaScript</span>
+                            <span class="rounded-full bg-zinc-700 px-3 py-1 text-xs font-medium text-zinc-100">CSS/SCSS</span>
+                            <span class="rounded-full bg-zinc-700 px-3 py-1 text-xs font-medium text-zinc-100">GraphQL</span>
+                        </div>
+
+                        <p class="mt-4 text-xs font-medium uppercase tracking-wider text-zinc-500">Backend</p>
+                        <div class="mt-2 flex flex-wrap gap-1.5">
+                            <span class="rounded-full bg-zinc-700 px-3 py-1 text-xs font-medium text-zinc-100">Java</span>
+                            <span class="rounded-full bg-zinc-700 px-3 py-1 text-xs font-medium text-zinc-100">Dropwizard</span>
+                            <span class="rounded-full bg-zinc-700 px-3 py-1 text-xs font-medium text-zinc-100">SQL/PGSQL</span>
+                            <span class="rounded-full bg-zinc-700 px-3 py-1 text-xs font-medium text-zinc-100">Couchbase</span>
+                            <span class="rounded-full bg-zinc-700 px-3 py-1 text-xs font-medium text-zinc-100">AWS &amp; Jenkins</span>
+                        </div>
+
+                        <p class="mt-4 text-xs font-medium uppercase tracking-wider text-zinc-500">Design</p>
+                        <div class="mt-2 flex flex-wrap gap-1.5">
+                            <span class="rounded-full bg-zinc-700 px-3 py-1 text-xs font-medium text-zinc-100">Figma</span>
+                            <span class="rounded-full bg-zinc-700 px-3 py-1 text-xs font-medium text-zinc-100">Photoshop</span>
+                            <span class="rounded-full bg-zinc-700 px-3 py-1 text-xs font-medium text-zinc-100">Illustrator</span>
+                        </div>
+
+                        <!-- Download CV -->
+                        <a href="public/PULKIT_AHUJA.pdf" download
+                            class="mt-8 flex w-full items-center justify-center gap-2 rounded-lg bg-orange-500 py-2.5 text-sm font-semibold text-zinc-900 transition-colors hover:bg-orange-400">
+                            Download CV
+                            <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                stroke-width="2" stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                            </svg>
+                        </a>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-28 border-t border-zinc-800 py-8 text-center text-sm text-zinc-500">
+        <p>&copy; 2026 Pulkit Ahuja. Designed &amp; built with care.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
 
 </html>
