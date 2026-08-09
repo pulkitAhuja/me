@@ -27,7 +27,59 @@ html {
 }
 
 body {
-    animation: appear 1.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+    animation: appear 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* ---------------------------------------------------------------------------
+   Typography — tracking and leading are size-specific. Large type reads too
+   loose as it grows, so it tightens; small type gets a touch of positive
+   tracking (the uppercase labels below) to stay legible.
+   --------------------------------------------------------------------------- */
+html {
+    font-optical-sizing: auto;
+}
+
+/* Qualified so it outranks Tailwind's size utilities, which ship their own
+   line-height and would otherwise decide the leading for us. */
+h1.display {
+    line-height: 1.06;
+    letter-spacing: -0.028em;
+}
+
+h2 {
+    letter-spacing: -0.014em;
+}
+
+h3 {
+    letter-spacing: -0.008em;
+    line-height: 1.3;
+}
+
+/* ---------------------------------------------------------------------------
+   Response — feedback belongs on the press, not the release, and it is
+   instant. `.press` replaces Tailwind's transition-colors so the transform and
+   the color change stay on one timeline.
+   --------------------------------------------------------------------------- */
+.press {
+    transition: transform 110ms cubic-bezier(0.2, 0, 0, 1),
+        color 200ms ease,
+        background-color 200ms ease;
+}
+
+.press:active {
+    transform: scale(0.94);
+}
+
+/* Full-width rows need a much smaller ratio to read as the same press. */
+#sideNav a.press:active,
+.glass-cta.press:active {
+    transform: scale(0.98);
+}
+
+/* Cards lift on hover, so their press has to read against that, not replace it. */
+.glass-hover:active {
+    transform: translateY(-1px) scale(0.995);
+    transition-duration: 90ms;
 }
 
 @keyframes appear {
@@ -65,8 +117,9 @@ body {
 
 /* Futuristic animated background.
    Two fixed, full-viewport layers behind all content:
-   .bg-fx  — slowly drifting radial "nebula" glows (depth)
-   .bg-canvas — a particle / neural-network mesh drawn in script.js
+   .bg-fx       — slowly drifting radial "nebula" glows (base depth)
+   .synth-canvas — a synthwave scene (perspective grid, starfield, horizon glow)
+                   drawn in script.js and driven by GSAP.
    Both are subtle and sit behind the page (negative z-index over the body bg). */
 .bg-fx {
     position: fixed;
@@ -80,14 +133,19 @@ body {
     animation: bg-drift 26s ease-in-out infinite alternate;
 }
 
-.bg-canvas {
+/* Synthwave scene canvas. Kept at a low opacity so it reads as ambient
+   atmosphere, and masked to fade out toward the top so the grid/sun live in the
+   lower half and never compete with the hero headline. */
+.synth-canvas {
     position: fixed;
     inset: 0;
     z-index: -1;
     width: 100%;
     height: 100%;
     pointer-events: none;
-    opacity: 0.55;
+    opacity: 0.5;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 45%, #000 75%);
+    mask-image: linear-gradient(to bottom, transparent 0%, transparent 45%, #000 75%);
 }
 
 @keyframes bg-drift {
@@ -99,11 +157,142 @@ body {
     }
 }
 
+/* ---------------------------------------------------------------------------
+   Liquid Glass — translucent, frosted panels that let the synth grid refract
+   through. The signature look is a bright specular rim on the top edge
+   (inset highlight) over a subtly tinted, blurred, saturated backdrop.
+   --------------------------------------------------------------------------- */
+
+/* Panels & cards */
+.glass {
+    position: relative;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.025));
+    backdrop-filter: blur(20px) saturate(165%);
+    -webkit-backdrop-filter: blur(20px) saturate(165%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.glass-hover {
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+}
+
+.glass-hover:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
+    border-color: rgba(249, 115, 22, 0.4);
+    box-shadow:
+        0 14px 44px rgba(0, 0, 0, 0.46),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* Sticky top bar. Floating chrome only needs to separate itself where it
+   actually overlaps content, so the glass materializes on scroll — and it
+   separates with a soft scroll-edge fade rather than a hard 1px rule. */
+.glass-nav {
+    background: rgba(24, 24, 27, 0);
+    backdrop-filter: blur(0px) saturate(100%);
+    -webkit-backdrop-filter: blur(0px) saturate(100%);
+    transition: background-color 260ms ease, backdrop-filter 260ms ease, -webkit-backdrop-filter 260ms ease;
+}
+
+.glass-nav.is-scrolled {
+    background: rgba(24, 24, 27, 0.5);
+    backdrop-filter: blur(20px) saturate(165%);
+    -webkit-backdrop-filter: blur(20px) saturate(165%);
+}
+
+.glass-nav::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 20px;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(to bottom, rgba(24, 24, 27, 0.5), rgba(24, 24, 27, 0));
+    transition: opacity 260ms ease;
+}
+
+.glass-nav.is-scrolled::after {
+    opacity: 1;
+}
+
+/* Off-canvas mobile panel — denser frost so the menu stays legible.
+   The transform is owned by the spring in script.js; this is only the resting
+   (closed) position before the first open. */
+.glass-panel {
+    background: rgba(24, 24, 27, 0.72);
+    backdrop-filter: blur(24px) saturate(165%);
+    -webkit-backdrop-filter: blur(24px) saturate(165%);
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#sideNav {
+    transform: translate3d(100%, 0, 0);
+    touch-action: none;
+    will-change: transform;
+}
+
+/* Grab affordance — the panel is draggable, so it says so. */
+.nav-grabber {
+    position: absolute;
+    left: 7px;
+    top: 50%;
+    width: 4px;
+    height: 46px;
+    margin-top: -23px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.22);
+    transition: background-color 160ms ease;
+}
+
+#sideNav.is-dragging .nav-grabber {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* A modal task dims what it covers; the scrim tracks the drag 1:1. */
+.nav-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    opacity: 0;
+    pointer-events: none;
+    background: rgba(9, 9, 11, 0.55);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    will-change: opacity;
+}
+
+.nav-scrim.is-active {
+    pointer-events: auto;
+}
+
+/* Small chips sit on a glass panel, so they go darker rather than lighter —
+   stacking a light translucent surface on another collapses legibility. */
+.glass-pill {
+    background: rgba(9, 9, 11, 0.42);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Accent CTA keeps its orange fill but gains a glassy rim + glow */
+.glass-cta {
+    box-shadow:
+        0 10px 26px -6px rgba(249, 115, 22, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
 ::selection {
     background: #f97316;
     color: #18181b;
 }
 
+/* Reduced motion keeps the feedback and drops the travel: presses cross-fade
+   instead of scaling, and the drawer cuts rather than springs (script.js). */
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
@@ -113,5 +302,73 @@ body {
     .scramble-text,
     .bg-fx {
         animation: none;
+    }
+
+    .glass-hover:hover,
+    .glass-hover:active,
+    .press:active {
+        transform: none;
+    }
+
+    .press:active {
+        opacity: 0.7;
+    }
+
+    .nav-scrim,
+    #sideNav {
+        transition: opacity 200ms ease;
+    }
+}
+
+/* Translucency is decoration here, not meaning — when it is turned down the
+   surfaces go frosty-solid and the blur comes off entirely. */
+@media (prefers-reduced-transparency: reduce) {
+
+    .glass,
+    .glass-nav.is-scrolled,
+    .glass-panel {
+        background: #1d1d20;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    .glass-pill {
+        background: #27272a;
+    }
+
+    .nav-scrim {
+        background: rgba(9, 9, 11, 0.8);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    .synth-canvas,
+    .bg-fx {
+        opacity: 0.18;
+    }
+}
+
+/* Near-solid backgrounds with defined, contrasting borders. The `body`
+   qualifier only exists to outrank the Tailwind utility it overrides. */
+@media (prefers-contrast: more) {
+
+    .glass,
+    .glass-panel,
+    .glass-pill {
+        background: #1a1a1d;
+        border-color: rgba(255, 255, 255, 0.55);
+    }
+
+    body .text-zinc-400 {
+        color: #d4d4d8;
+    }
+
+    body .text-zinc-500 {
+        color: #c4c4c8;
+    }
+
+    .synth-canvas,
+    .bg-fx {
+        display: none;
     }
 }
